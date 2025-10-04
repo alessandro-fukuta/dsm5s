@@ -1,0 +1,58 @@
+@page "/pagina1"
+@rendermode InteractiveServer
+  
+@*  importa o Javascript para o nosso componente  *@
+@inject IJSRuntime JS
+
+<h3 class="bg bg-warning">ESTAMOS NA PAGINA 1</h3>
+
+@if(Mostrar){
+    <h5>Mostrando o texto</h5>
+}
+<div class="row">
+    <div class="col-md-4">
+        <label for="xNome">Nome</label>
+        <input type="text" class="form-control" @bind-value="xNome" />
+    </div>
+    <div class="col-md-4">
+        <label for="xEndereco">Endereco</label>
+        <input type="text" class="form-control" @bind-value="xEndereco" />
+    </div>
+    <div class="col-md-4">
+        <label for="xEmail">Email</label>
+        <input type="email" class="form-control" @bind-value="xEmail" />
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-2">
+        <button class="btn btn-primary" @onclick="metodoSalvar">Salvar</button>
+    </div>
+</div>
+
+
+<style>
+
+</style>
+
+@code {
+
+    public bool Mostrar=false;
+
+    public string xNome = "";
+    public string xEndereco = "";
+    public string xEmail = "";
+
+    private async Task metodoSalvar(){
+
+       if(xNome == "") {
+            await JS.InvokeVoidAsync("alert","Nome não foi digitado !");
+        }
+        if(xEmail == "") {
+            await JS.InvokeVoidAsync("alert","Email não foi digitado");
+        }
+
+}
+
+
+}
